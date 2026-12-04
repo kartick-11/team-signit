@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Team Signit — Signboard Manufacturer and Portable Office Cabins, Bengaluru</title>
 <meta name="description" content="Signboard manufacturer in Bengaluru for 32 years. Glow signboards, LED signs, name boards, steel and brass letters, pylons, reception walls, wayfinding, braille signage and fully fitted portable office cabins.">
-<link rel="canonical" href="https://teamsignit.in/">
+<link rel="canonical" href="https://kartick-11.github.io/team-signit/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Team Signit">
 <meta property="og:title" content="Team Signit — Signage and portable office cabins, Bengaluru">
 <meta property="og:description" content="Signs and site offices, designed, made and installed by our own team in Bengaluru for 32 years.">
-<meta property="og:url" content="https://teamsignit.in/">
-<meta property="og:image" content="https://teamsignit.in/photos/project/project-01.jpg">
+<meta property="og:url" content="https://kartick-11.github.io/team-signit/">
+<meta property="og:image" content="https://kartick-11.github.io/team-signit/photos/hero/project-02.jpg">
+<meta property="og:image:alt" content="Embassy TechVillage entrance sign lit at night, made by Team Signit">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2B2419">
 <script type="application/ld+json">
@@ -480,7 +481,6 @@ html.dark .cabins{background:#0F0B07}
 html.dark .cabins::before,html.dark .cabins::after{display:none}
 html.dark .cabins .btn,html.dark .btn.accent,html.dark .chip.proj[aria-pressed="true"]{color:#1a140e}
 html.dark .svc .body .ico{background:#F2A76A;color:#1a140e}
-html.dark .top img{filter:brightness(0) invert(.92) sepia(.25)}
 html.dark .ph img,html.dark .svc .img img,html.dark .cc img{filter:brightness(.92)}
 body,section,.top,.svc{transition:background-color .6s ease,color .6s ease}
 
@@ -562,6 +562,18 @@ html.dark .kn-60{color:#1a140e}
 .kn-pics img{width:100%;height:100%;object-fit:cover}
 .kn-pics figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 8px;font-size:12.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
 @media (max-width:860px){.kn-grid{grid-template-columns:1fr;gap:28px}}
+
+/* header fit: logo never squashes, menu never wraps */
+.top .wrap>a:first-child{flex:none}
+.top img{max-width:none}
+.top nav:not(.mnav){white-space:nowrap}
+.trylink{display:table}
+@media (max-width:1180px){.top nav:not(.mnav){gap:18px;font-size:14px}.lights.lamp .lbl{display:none}}
+@media (max-width:1000px){.top nav:not(.mnav) a[href="#videos"],.top nav:not(.mnav) a[href="#about"]{display:none}}
+
+/* comfortable tap targets on phones */
+.lights.lamp{min-height:40px}
+.trylink{padding:8px 0 4px}
 </style>
 </head>
 <body>
@@ -608,9 +620,9 @@ html.dark .kn-60{color:#1a140e}
       </div>
       <div class="stats">
         <div><b data-to="32">32</b><span>years in the trade</span></div>
-        <div><b data-to="300" data-suf="+">300+</b><span>real installation photos</span></div>
+        <div><b data-to="1000" data-suf="+">1,000+</b><span>signs installed across Bengaluru and beyond</span></div>
         <div><b data-to="9">9</b><span>signage types, made in-house</span></div>
-        <div><b data-to="13">13</b><span>enterprise clients like Infosys and Embassy</span></div>
+        <div><b data-to="100" data-suf="+">100+</b><span>clients, from Infosys to Embassy</span></div>
       </div>
     </div>
   </section>
@@ -942,7 +954,8 @@ resetDim();
 
 /* ---------- Lights off for the whole site ---------- */
 const lamp=document.getElementById('lamp');
-function setDark(on){ document.documentElement.classList.toggle('dark',on); lamp.setAttribute('aria-pressed',on); lamp.querySelector('.lbl').textContent = on ? 'Lights on' : 'Lights off';
+const logoImg=document.querySelector('.top img');
+function setDark(on){ document.documentElement.classList.toggle('dark',on); if(logoImg) logoImg.src = on ? 'assets/logo-white.png' : 'assets/logo.png'; lamp.setAttribute('aria-pressed',on); lamp.querySelector('.lbl').textContent = on ? 'Lights on' : 'Lights off';
   if(on!==(mode==='night')) lights.click();
   try{ localStorage.setItem('ts-dark', on?'1':'0'); }catch(e){} }
 lamp.addEventListener('click',()=>setDark(!document.documentElement.classList.contains('dark')));
@@ -1076,8 +1089,8 @@ document.querySelectorAll('.rv,.stag').forEach(el=>rio.observe(el));
 
 /* Stats count up */
 const sio=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; sio.unobserve(e.target);
-  e.target.querySelectorAll('b[data-to]').forEach(b=>{ const to=+b.dataset.to, suf=b.dataset.suf||''; if(RM){ b.textContent=to+suf; return; }
-    const t0=performance.now(), dur=1500; const tick=t=>{ const p=Math.min(1,(t-t0)/dur), v=Math.round(to*(1-Math.pow(1-p,3))); b.textContent=v+(p===1?suf:''); if(p<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+  e.target.querySelectorAll('b[data-to]').forEach(b=>{ const to=+b.dataset.to, suf=b.dataset.suf||''; const fmt=n=>n.toLocaleString('en-IN'); if(RM){ b.textContent=fmt(to)+suf; return; }
+    const t0=performance.now(), dur=1500; const tick=t=>{ const p=Math.min(1,(t-t0)/dur), v=Math.round(to*(1-Math.pow(1-p,3))); b.textContent=fmt(v)+(p===1?suf:''); if(p<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
 }),{threshold:.4});
 document.querySelectorAll('.stats').forEach(el=>sio.observe(el));
 
